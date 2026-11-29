@@ -1,85 +1,65 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-poppins);
-  --font-display: var(--font-fredoka);
-  --color-candy-pink: #e0457b;
-  --color-candy-yellow: #ffc83d;
-  --color-candy-purple: #2a0b3d;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-playfair), Georgia, "Times New Roman", serif;
 
-  /* toda classe `transition*` do Tailwind passa a usar essa duração e curva */
-  --default-transition-duration: 450ms;
+  /* Superfícies — Confeitaria Artesanal Afetiva */
+  --color-surface-cream: #fff7ef;
+  --color-surface-blush: #fdebf0;
+  --color-surface-card: #ffffff;
+  --color-surface-cocoa: #3d1a0b;
+  --color-surface-cocoa-soft: #4e2311;
+  --color-surface-cocoa-deep: #2b1106;
+
+  /* Texto */
+  --color-ink-cocoa: #4a1f0a;
+  --color-ink-muted: #7a5140;
+  --color-ink-on-dark: #fff8f2;
+  --color-ink-on-dark-muted: rgba(255, 248, 242, 0.78);
+
+  /* Marca & Acentos (extraídos do logo oficial) */
+  --color-berry: #c23b5a;
+  --color-berry-hover: #a62c49;
+  --color-rose-soft: #f4a6b8;
+  --color-gold: #c9924a;
+  --color-gold-light: #e7c584;
+
+  /* Estados Semânticos */
+  --color-state-success: #1f7a4c;
+  --color-state-error: #c62828;
+
+  /* Sombras quentes em tom cacau */
+  --shadow-card: 0 14px 36px -14px rgba(74, 31, 10, 0.12);
+  --shadow-cta: 0 12px 26px -10px rgba(194, 59, 90, 0.45);
+  --shadow-gold: 0 18px 42px -18px rgba(154, 104, 42, 0.28);
+
+  --default-transition-duration: 350ms;
   --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
-  --animate-reveal: reveal 900ms var(--ease-smooth) both;
-  --animate-rise: rise 900ms var(--ease-smooth) both;
-  --animate-float: float 8s ease-in-out infinite;
+  --animate-reveal: reveal 800ms var(--ease-smooth) both;
+  --animate-rise: rise 800ms var(--ease-smooth) both;
 }
 
 @keyframes reveal {
-  from { opacity: 0; transform: translateY(24px); }
+  from { opacity: 0; transform: translateY(18px); }
   to { opacity: 1; transform: none; }
 }
 
-/* só movimento, sem começar invisível: não atrasa o LCP (métrica do Google) */
+/* só movimento, sem começar invisível: não atrasa o LCP */
 @keyframes rise {
-  from { transform: translateY(24px); }
+  from { transform: translateY(18px); }
   to { transform: none; }
-}
-
-@keyframes float {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.7; }
-  50% { transform: translate3d(0, -24px, 0) scale(1.1); opacity: 1; }
 }
 
 html {
   scroll-behavior: smooth;
 }
 
-/* borda inferior em "ondinhas" (arcos rasos), recortando o próprio fundo da seção */
-.scallop-bottom {
-  --w: 44px; /* largura de cada ondinha */
-  --h: calc(var(--w) * 10 / 56); /* profundidade do recorte */
-  -webkit-mask:
-    linear-gradient(#000 0 0) top / 100% calc(100% - var(--h) + 1px) no-repeat,
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 10' preserveAspectRatio='none'%3E%3Cpath d='M0 0 A44.2 44.2 0 0 0 56 0 Z'/%3E%3C/svg%3E") bottom / var(--w) var(--h) repeat-x;
-  mask:
-    linear-gradient(#000 0 0) top / 100% calc(100% - var(--h) + 1px) no-repeat,
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 10' preserveAspectRatio='none'%3E%3Cpath d='M0 0 A44.2 44.2 0 0 0 56 0 Z'/%3E%3C/svg%3E") bottom / var(--w) var(--h) repeat-x;
-}
-
-@media (min-width: 768px) {
-  .scallop-bottom { --w: 72px; }
-}
-
-/* cursores personalizados: casquinha (seta) e mãozinha rosa (clicáveis) */
-html {
-  cursor: url("/cursors/cone.svg") 2 2, auto;
-}
-
-/* tudo que é clicável mostra a mãozinha */
-a[href],
-button:not(:disabled),
-[role="button"],
-label:has(input),
-select,
-summary,
-input[type="checkbox"],
-input[type="radio"],
-input[type="submit"],
-input[type="button"] {
-  cursor: url("/cursors/hand.svg") 12 2, pointer;
-}
-
-input[type="search"],
-input[type="text"] {
-  cursor: text;
-}
-
 body {
-  background: #1e0630;
-  color: #fff;
+  background: var(--color-surface-cream);
+  color: var(--color-ink-cocoa);
 }
 
 @media (prefers-reduced-motion: reduce) {

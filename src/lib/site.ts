@@ -1,28 +1,29 @@
 // Dados centrais do negócio: usados em metadados, sitemap, Open Graph e dados estruturados (Google).
-// TODO: substituir os valores marcados com "PREENCHER" pelos dados reais antes de publicar.
 export const site = {
-  name: "Doces Pietra",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.docespietra.com.br", // PREENCHER: domínio final
-  title: "Doces Pietra | Doces artesanais para festas e encomendas",
+  name: "Doces da Pietra",
+  slogan: "Sabor em cada detalhe!",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.docesdapietra.com.br", // PREENCHER: domínio final
+  title: "Doces da Pietra | Bolos caseiros, pudim, empadão e Natal em Manaus",
   description:
-    "Doces artesanais feitos com ingredientes frescos: brigadeiros, bolos, cupcakes e docinhos para festas, aniversários e casamentos. Faça sua encomenda!",
+    "Delícias caseiras feitas com amor em Manaus - AM: bolos caseiros a partir de R$ 35, pudim, empadão de frango, panetone trufado e rabanadas. Encomende pelo WhatsApp!",
   keywords: [
-    "doces artesanais",
-    "doces para festa",
-    "encomenda de doces",
-    "brigadeiro gourmet",
-    "docinhos para aniversário",
-    "doces para casamento",
-    "bolos e cupcakes",
-    "doceria",
+    "doces da pietra",
+    "bolos caseiros manaus",
+    "pudim manaus",
+    "empadão de frango manaus",
+    "panetone trufado manaus",
+    "rabanadas manaus",
+    "encomenda de doces manaus",
+    "confeitaria artesanal amazonas",
   ],
   locale: "pt_BR",
-  themeColor: "#2a0b3d",
-  phone: "+55 00 00000-0000", // PREENCHER
-  instagram: "https://www.instagram.com/docespietra", // PREENCHER
+  themeColor: "#fff7ef",
+  phone: "+55 92 98151-9333",
+  instagram: "https://www.instagram.com/pietra.edelicias",
+  instagramHandle: "@pietra.edelicias",
   address: {
-    city: "Cidade", // PREENCHER
-    state: "UF", // PREENCHER
+    city: "Manaus",
+    state: "AM",
     country: "BR",
   },
 } as const;

@@ -4,30 +4,34 @@ export type NavItem = { label: string; href: string; active?: boolean };
 
 export const leftLinks: NavItem[] = [
   { label: "Início", href: "#", active: true },
-  { label: "Sobre", href: "#sobre" },
   { label: "Cardápio", href: "#cardapio" },
-  { label: "Encomendas", href: "#encomendas" },
+  { label: "Sobre", href: "#sobre" },
 ];
 
 export const rightLinks: NavItem[] = [
-  { label: "Páginas", href: "#paginas" },
-  { label: "Loja", href: "#loja" },
-  { label: "Contato", href: "#contato" },
+  { label: "Como pedir", href: "#como-encomendar" },
+  { label: "Dúvidas", href: "#duvidas" },
 ];
 
-export default function NavLink({ label, href, active }: NavItem) {
+export default function NavLink({
+  label,
+  href,
+  active,
+  onClick,
+}: NavItem & { onClick?: () => void }) {
   return (
     <Link
       href={href}
+      onClick={onClick}
       aria-current={active ? "page" : undefined}
-      className={`flex h-8 items-center gap-1.5 rounded-full px-3.5 text-[13px] tracking-wide transition-all ${
+      className={`flex min-h-11 items-center justify-between rounded-2xl px-4 text-sm font-medium tracking-wide transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-berry ${
         active
-          ? "bg-gradient-to-b from-[#f24b9d] to-[#c7317f] text-white shadow-[0_6px_18px_-6px_rgba(236,72,153,0.7),inset_0_1px_0_rgba(255,255,255,0.3)]"
-          : "text-white/80 hover:bg-white/[0.07] hover:text-white"
+          ? "bg-surface-blush font-semibold text-berry"
+          : "text-ink-cocoa hover:bg-surface-blush/70 hover:text-berry"
       }`}
     >
-      {active && <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-white/80" />}
-      {label}
+      <span>{label}</span>
+      {active && <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-berry" />}
     </Link>
   );
 }
