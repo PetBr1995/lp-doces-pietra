@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Doces da Pietra
 
-## Getting Started
+Landing page de uma confeitaria artesanal de Manaus (AM). O visitante escolhe os doces no cardápio e envia o pedido de orçamento pronto pelo WhatsApp.
 
-First, run the development server:
+> Landing page for a homemade bakery in Manaus, Brazil: visitors pick items from the menu and send a ready-made quote request on WhatsApp.
+
+## Funcionalidades
+
+- Cardápio com categorias (Natal, bolos, sobremesas e salgados), preços e sabores
+- Seleção de vários itens, que viram uma mensagem já preenchida no WhatsApp
+- SEO local: metadados, Open Graph, sitemap, robots e dados estruturados `Bakery` (schema.org)
+- Manifest web e cabeçalhos de cache para os arquivos de cursor
+
+## Stack
+
+Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4
+
+## Como rodar
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abra <http://localhost:3000>.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Para definir o domínio usado nos metadados e no sitemap, use a variável `NEXT_PUBLIC_SITE_URL`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Organização
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Caminho | Conteúdo |
+| --- | --- |
+| `src/app` | Página, layout, sitemap, robots e imagem de compartilhamento |
+| `src/components` | Seções e componentes da interface |
+| `src/data` | Cardápio e textos da página |
+| `src/lib` | Dados do negócio e montagem do link do WhatsApp |
+| `docs/knowledge` | Design system |
