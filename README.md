@@ -4,6 +4,8 @@ Landing page de uma confeitaria artesanal de Manaus (AM). O visitante escolhe os
 
 > Landing page for a homemade bakery in Manaus, Brazil: visitors pick items from the menu and send a ready-made quote request on WhatsApp.
 
+🌐 **Demo ao vivo / Live demo:** [https://lp-doces-pietra.netlify.app/](https://lp-doces-pietra.netlify.app/)
+
 ## Funcionalidades
 
 - Cardápio com categorias (Natal, bolos, sobremesas e salgados), preços e sabores
