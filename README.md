@@ -6,6 +6,10 @@ Landing page de uma confeitaria artesanal de Manaus (AM). O visitante escolhe os
 
 🌐 **Demo ao vivo / Live demo:** [https://lp-doces-pietra.netlify.app/](https://lp-doces-pietra.netlify.app/)
 
+
+![Doces da Pietra Preview](lp-doces-pietra-preview.png)
+
+
 ## Funcionalidades
 
 - Cardápio com categorias (Natal, bolos, sobremesas e salgados), preços e sabores
